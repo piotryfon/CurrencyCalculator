@@ -1,0 +1,29 @@
+:root { color-scheme: light; font-family: Inter, system-ui, sans-serif; color: #172033; background: #f5f7fb; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.site-header { display: flex; justify-content: space-between; gap: 1rem; padding: 1.15rem max(5vw, 1.5rem); color: #d8e2ff; background: #111b36; }
+.brand { color: white; font-size: 1.1rem; font-weight: 750; text-decoration: none; }
+.container { width: min(1080px, 90vw); margin: 3.5rem auto; }
+.intro { max-width: 650px; margin-bottom: 2rem; }
+.eyebrow { margin: 0; color: #3158b7; font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+h1 { margin: .35rem 0 .75rem; font-size: clamp(2rem, 4vw, 3.35rem); letter-spacing: -.045em; }
+.intro p:not(.eyebrow) { color: #506078; font-size: 1.08rem; line-height: 1.55; }
+.calculator, .result, .rates, .alert { border-radius: 14px; background: white; box-shadow: 0 8px 30px #1720330c; }
+.calculator { display: grid; grid-template-columns: 1.6fr 1fr 1fr auto; align-items: end; gap: 1rem; padding: 1.4rem; }
+.field { display: grid; gap: .4rem; }
+.field-error { color: #b42318; font-size: .8rem; font-weight: 650; }
+label { font-size: .86rem; font-weight: 700; }
+select, input, button { min-height: 42px; padding: .6rem .75rem; border: 1px solid #ccd5e6; border-radius: 8px; font: inherit; }
+button { cursor: pointer; border: 0; color: white; background: #2f5ccc; font-weight: 750; }
+.result { display: grid; gap: .25rem; margin: 1.3rem 0; padding: 1.35rem; border-left: 5px solid #2f5ccc; }
+.result span, small, .rates > p { color: #66758e; }
+.result strong { font-size: 1.45rem; }
+.rates { padding: 1.4rem; }
+.rates h2 { margin: 0; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+th, td { padding: .7rem; text-align: left; border-bottom: 1px solid #e7ebf3; }
+th { color: #506078; font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; }
+.alert { padding: 1rem 1.25rem; color: #8a1c1c; background: #fff0f0; }
+footer { padding: 2rem; color: #66758e; text-align: center; font-size: .86rem; }
+@media (max-width: 780px) { .site-header { align-items: flex-start; flex-direction: column; } .container { margin-top: 2rem; } .calculator { grid-template-columns: 1fr 1fr; } .field:first-child { grid-column: 1 / -1; } button { grid-column: 1 / -1; } }

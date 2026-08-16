@@ -1,0 +1,74 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Kursy walut";
+}
+
+<section class="intro">
+    <p class="eyebrow">Historia ostatnich 90 dni roboczych</p>
+    <h1>Kursy walut ECB</h1>
+    <p>Wybierz dzień i przelicz kwotę na złote według kursu referencyjnego Europejskiego Banku Centralnego.</p>
+</section>
+
+@if (Model.ErrorMessage is not null)
+{
+    <div class="alert" role="alert">@Model.ErrorMessage Spróbuj ponownie później.</div>
+}
+else if (Model.SelectedDay is not null)
+{
+    <form method="get" class="calculator">
+        <div class="field">
+            <label asp-for="Date">Data kursu</label>
+            <select asp-for="Date" onchange="this.form.submit()">
+                @foreach (var day in Model.Days)
+                {
+                    <option value="@(day.Date.ToString("yyyy-MM-dd"))">@IndexModel.DisplayDate(day.Date)</option>
+                }
+            </select>
+        </div>
+        <div class="field">
+            <label asp-for="Amount">Kwota</label>
+            <input asp-for="Amount" type="text" inputmode="decimal" pattern="[0-9]+([.,][0-9]{1,2})?" maxlength="15" autocomplete="off" data-decimal-input aria-describedby="amount-help amount-error" />
+          
+            @if (Model.AmountError is not null)
+            {
+                <span id="amount-error" class="field-error" role="alert">@Model.AmountError</span>
+            }
+        </div>
+        <div class="field">
+            <label asp-for="From">Z waluty</label>
+            <select asp-for="From">
+                @foreach (var currency in Model.SelectedDay.Rates.Keys.Order())
+                {
+                    <option value="@currency">@currency</option>
+                }
+            </select>
+        </div>
+        <button type="submit">Przelicz</button>
+    </form>
+
+    @if (Model.ConvertedAmount is not null)
+    {
+        <section class="result" aria-live="polite">
+            <span>Wynik dla @IndexModel.DisplayDate(Model.SelectedDay.Date)</span>
+            <strong>@Model.AmountValue!.Value.ToString("N2", new CultureInfo("pl-PL")) @Model.From = @Model.ConvertedAmount.Value.ToString("N2", new CultureInfo("pl-PL")) PLN</strong>
+            <small>Wynik jest obliczany przez przeliczenie obu walut względem EUR.</small>
+        </section>
+    }
+
+    <section class="rates">
+        <h2>Kursy z dnia @IndexModel.DisplayDate(Model.SelectedDay.Date)</h2>
+        <p>Wartość 1 jednostki każdej waluty w PLN.</p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Waluta</th><th>Kurs w PLN</th></tr></thead>
+                <tbody>
+                    @foreach (var rate in Model.SelectedDay.Rates.OrderBy(rate => rate.Key))
+                    {
+                        <tr><td>1 @rate.Key</td><td>@((Model.SelectedDay.Rates["PLN"] / rate.Value).ToString("0.####", CultureInfo.InvariantCulture)) PLN</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+}

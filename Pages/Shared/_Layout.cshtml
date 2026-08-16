@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Kalkulator walut</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" asp-page="/Index">Kalkulator walut</a>
+        <span>Europejski Bank Centralny</span>
+    </header>
+    <main class="container">
+        @RenderBody()
+    </main>
+    <footer>Źródło kursów: Europejski Bank Centralny (ECB).</footer>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>
