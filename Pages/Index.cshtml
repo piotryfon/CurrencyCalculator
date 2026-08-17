@@ -57,8 +57,13 @@ else if (Model.SelectedDay is not null)
     }
 
     <section class="rates">
-        <h2>Kursy z dnia @IndexModel.DisplayDate(Model.SelectedDay.Date)</h2>
-        <p>Wartość 1 jednostki każdej waluty w PLN.</p>
+        <div class="rates-heading">
+            <div>
+                <h2>Kursy z dnia @IndexModel.DisplayDate(Model.SelectedDay.Date)</h2>
+                <p>Wartość 1 jednostki każdej waluty w PLN.</p>
+            </div>
+            <a class="download" asp-page-handler="Download">Pobierz Excel (90 dni)</a>
+        </div>
         <div class="table-wrap">
             <table>
                 <thead><tr><th>Waluta</th><th>Kurs w PLN</th></tr></thead>

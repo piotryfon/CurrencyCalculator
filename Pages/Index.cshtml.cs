@@ -10,8 +10,13 @@ namespace CurrencyCalculator.Pages;
 public class IndexModel : PageModel
 {
     private readonly EcbExchangeRateService _exchangeRateService;
+    private readonly ExcelExportService _excelExportService;
 
-    public IndexModel(EcbExchangeRateService exchangeRateService) => _exchangeRateService = exchangeRateService;
+    public IndexModel(EcbExchangeRateService exchangeRateService, ExcelExportService excelExportService)
+    {
+        _exchangeRateService = exchangeRateService;
+        _excelExportService = excelExportService;
+    }
 
     [BindProperty(SupportsGet = true)] public DateOnly? Date { get; set; }
     [BindProperty(SupportsGet = true)] public string From { get; set; } = "EUR";
@@ -46,6 +51,22 @@ public class IndexModel : PageModel
         catch (ExchangeRateUnavailableException exception)
         {
             ErrorMessage = exception.Message;
+        }
+    }
+
+    public async Task<IActionResult> OnGetDownloadAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            var days = await _exchangeRateService.GetRatesAsync(cancellationToken);
+            var workbook = _excelExportService.CreateWorkbook(days);
+            return File(workbook,
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                "kursy-ecb-90-dni.xlsx");
+        }
+        catch (ExchangeRateUnavailableException)
+        {
+            return StatusCode(StatusCodes.Status503ServiceUnavailable);
         }
     }
 

@@ -20,6 +20,9 @@ button { cursor: pointer; border: 0; color: white; background: #2f5ccc; font-wei
 .result strong { font-size: 1.45rem; }
 .rates { padding: 1.4rem; }
 .rates h2 { margin: 0; }
+.rates-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.rates-heading > div > p { margin-bottom: 0; }
+.download { display: inline-block; flex: none; padding: .65rem .9rem; border-radius: 8px; color: #2f5ccc; background: #edf2ff; font-weight: 750; text-decoration: none; white-space: nowrap; }
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
 th, td { padding: .7rem; text-align: left; border-bottom: 1px solid #e7ebf3; }

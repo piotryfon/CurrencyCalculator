@@ -4,6 +4,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddRazorPages();
 builder.Services.AddMemoryCache();
+builder.Services.AddSingleton<ExcelExportService>();
 builder.Services.AddHttpClient<EcbExchangeRateService>(client =>
 {
     client.BaseAddress = new Uri("https://www.ecb.europa.eu/");
